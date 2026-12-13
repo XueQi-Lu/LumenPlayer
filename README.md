@@ -4,6 +4,15 @@ Android 本地视频播放器，带 DLNA / UPnP 投屏。Jetpack Compose + Media
 
 设计取向很窄：把「本机播放」和「把这个视频推给客厅的设备播放」这两件事做干净，不做媒体服务器、不做云盘、不做下载。
 
+## 下载与安装
+
+1. 到 [GitHub Releases](https://github.com/XueQi-Lu/LumenPlayer/releases) 下载最新版 `LumenPlayer-<版本>-release.apk`。
+2. 在 Android 8.0+ 设备上安装；系统若拦截未知来源应用，按提示允许本次安装即可。
+3. 首次打开授予视频读取权限（Android 14+ 可只选部分视频），媒体库会自动扫描本机视频。
+4. 投屏需手机与电视 / 盒子在同一局域网，且路由器未开启 AP 隔离。
+
+只提供 `arm64-v8a` 与 `armeabi-v7a` 包，x86 / x86_64 设备（模拟器、部分 Chromebook）装不上，原因见「已知限制」。想自己编译见下方「环境与构建」。
+
 ## 功能
 
 **媒体库**
@@ -183,7 +192,7 @@ bash test/run.sh
 
 ## 许可
 
-本仓库当前**未声明开源许可**，默认保留所有权利。UPnPCast 为 MIT 且自带 LICENSE，商用/分发前请确认要补一个许可证文件（需要的话直接加）。
+本项目自有源码以 [MIT License](LICENSE) 开源。第三方依赖各按其自身许可（见上表），MIT 只覆盖本仓库自有代码，不改变 libVLC 等第三方组件的许可义务。UPnPCast 为 MIT 且自带 LICENSE。
 
 引入 libVLC 之后多一层义务，v1.3.0 起请注意：
 - libVLC-android 本体是 **LGPLv2.1**，其中一部分解码组件（如 `libdvbpsi`、某些编解码器）是 **GPL**。因此只要 APK 里带着这些 `.so`，整个安装包在分发时就按 GPL 对待——不能闭源分发，且必须让用户能拿到对应的 `.so` 源码或获取方式。
