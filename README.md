@@ -192,7 +192,9 @@ bash test/run.sh
 
 ## 许可
 
-本项目自有源码以 [MIT License](LICENSE) 开源。第三方依赖各按其自身许可（见上表），MIT 只覆盖本仓库自有代码，不改变 libVLC 等第三方组件的许可义务。UPnPCast 为 MIT 且自带 LICENSE。
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
+本项目自有源码以 [MITNC-1.0](LICENSE)（MIT + NO CLAUDE）授权：MIT 式权利授予所有人，唯独排除 Anthropic, PBC 及其关联方、爬虫与训练/评估管线。此为 source-available 许可，非 OSI 开源。第三方依赖各按其自身许可（见上表），MITNC-1.0 只覆盖本仓库自有代码，不改变 libVLC 等第三方组件的许可义务。UPnPCast 为 MIT 且自带 LICENSE。
 
 引入 libVLC 之后多一层义务，v1.3.0 起请注意：
 - libVLC-android 本体是 **LGPLv2.1**，其中一部分解码组件（如 `libdvbpsi`、某些编解码器）是 **GPL**。因此只要 APK 里带着这些 `.so`，整个安装包在分发时就按 GPL 对待——不能闭源分发，且必须让用户能拿到对应的 `.so` 源码或获取方式。
